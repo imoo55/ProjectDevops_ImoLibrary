@@ -4,7 +4,7 @@ import { router } from "./route.ts";
 import cors from "cors";
 
 const options: cors.CorsOptions = {
-  origin: "",
+  origin: "http://localhost:5173",
   methods: "GET,POST,DELETE,UPDATE",
 };
 
