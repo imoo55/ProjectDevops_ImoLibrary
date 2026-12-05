@@ -5,7 +5,7 @@ import cors from "cors";
 
 const options: cors.CorsOptions = {
   origin: "http://localhost:5173",
-  methods: "GET,POST,DELETE,UPDATE",
+  methods: "GET,POST,DELETE,PUT",
 };
 
 const app: Express = express();

@@ -81,13 +81,32 @@ router
 router
   .route("/book/:id")
   .put(async (req: ExpressRequest, res: ExpressResponse) => {
+    try {
+      const id: number = Number(req.params.id);
+      const book: Book = { ...req.body, id };
+
+      console.log("PUT route reached. Book ID:", id);
+      console.log("Book data:", book);
+
+      await updateBook(book);
+
+      res.status(200).send("Book was updated successfully!");
+    } catch (error) {
+      console.error("Error updating book:", error);
+      res.status(500).send("Could not update book.");
+    }
+  });
+
+/*router
+  .route("/book/:id")
+  .put(async (req: ExpressRequest, res: ExpressResponse) => {
     const id: number = Number(req.params.id);
     const book: Book = { ...req.body, id };
 
     await updateBook(book);
 
     res.status(200).send("Book was updated successfully!");
-  });
+  });*/
 
 // Delete a book
 router
