@@ -7,7 +7,85 @@
     <title>frontend</title>
      <script type="module" src="/src/main.ts"></script>
   </head>
-  <body>
-   
+   <body>
+    <header>
+      <h1>Welcome to YOUR ImoLibrary!</h1>
+
+      <nav>
+        <button id="loginButton">Log in</button>
+        <button id="registerButton">Register</button>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <h2>My TBR shelf</h2>
+        <p>Books you still want to read (BADLY).</p>
+        <div id="tbrBooks" class="book-list"></div>
+        <button class="addButton" data-status="tbr">+</button>
+      </section>
+
+      <section>
+        <h2>Have Read</h2>
+        <p>Books you have already read.</p>
+        <div id="readBooks" class="book-list"></div>
+        <button class="addButton" data-status="read">+</button>
+      </section>
+
+      <section>
+        <h2>My Personal Library</h2>
+        <p>Books you own.</p>
+        <div id="ownedBooks" class="book-list"></div>
+        <button class="addButton" data-status="tbr" data-owned="true">+</button>
+      </section>
+    </main>
+
+    <dialog id="bookDialog">
+      <form id="bookForm">
+        <h2>Add a book</h2>
+
+        <label for="title">Title</label>
+        <input type="text" id="title" required />
+
+        <label for="author">Author</label>
+        <input type="text" id="author" required />
+
+        <label for="isbn">ISBN</label>
+        <input type="text" id="isbn" />
+
+        <label for="language">Language</label>
+        <input type="text" id="language" required />
+
+        <label for="description">Description</label>
+        <textarea id="description"></textarea>
+
+        <label for="coverImageUrl">Cover image URL</label>
+        <input type="url" id="coverImageUrl" />
+
+        <label for="status">Status</label>
+        <select id="status">
+          <option value="tbr">To Be Read</option>
+          <option value="read">Have Read</option>
+        </select>
+
+        <label>
+          <input type="checkbox" id="isOwned" />
+          I own this book
+        </label>
+
+        <div id="ratingFields" hidden>
+          <label for="rating">Rating (1–5)</label>
+          <input type="number" id="rating" min="1" max="5" />
+
+          <label for="review">Review</label>
+          <textarea id="review"></textarea>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit">Add book</button>
+          <button type="button" id="cancelButton">Cancel</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>
