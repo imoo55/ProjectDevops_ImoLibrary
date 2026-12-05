@@ -1,0 +1,99 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background-color: #fff0f5;
+    color: #442b36;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    color: #c0527a;
+    font-size: 36px;
+}
+
+header p {
+    color: #805568;
+}
+
+.search-section {
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+#searchForm {
+    display: flex;
+    gap: 10px;
+}
+
+#searchInput {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #dba2b8;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #d66b91;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #b94d76;
+}
+
+#status {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.book-card {
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #f0c4d5;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.book-cover {
+    width: 120px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.book-card h2 {
+    color: #a63d68;
+    font-size: 18px;
+}
+
+.book-card p {
+    font-size: 14px;
+    overflow-wrap: break-word;
+}
+
+.book-card button {
+    width: 100%;
+    margin-top: 10px;
+}

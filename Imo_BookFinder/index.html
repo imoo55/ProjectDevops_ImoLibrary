@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>imo-bookfinder</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+<body>
+
+    <header>
+        <h1>IMOO Book Finder</h1>
+        <p>Discover new books for your IMO Library!</p>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <form id="searchForm">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search on title, author, isbn ..."
+                    required
+                >
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <p id="status"></p>
+
+        <section id="results" class="book-list"></section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
