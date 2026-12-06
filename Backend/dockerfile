@@ -1,0 +1,27 @@
+FROM node:22
+#project is van ts maar runt nogsteeds op node
+
+WORKDIR /backendLibrary
+#ik maak een neiuwe map voor de container die wordt gebruikt als de workdir
+
+COPY ./backend/package*.json ./
+#we kopieren eerst de package(lcok).json naar onze workdir
+
+RUN npm install
+#dan worden de dependencies van dez epakcages geinstaleerd dat we nodig hebben
+
+RUN npm install -g typescript@7.0.2
+#om deze proejct te runnen heb je typescript nodig dus dat moet eerst gedownlaod wordne in de container
+
+COPY ./backend/ .
+#alles van backend wordt dus gekopieerd naar die workdir van de container
+
+RUN tsc app.ts
+#compimeert de ts naar js
+
+EXPOSE 3000
+#want in de app.ts staat dat we de port 3000 gebruiken
+
+#CMD, er is momenteel niets dat de container moet opstarten wanneer dit runt
+
+#we doen dus eerst packages dan de backend volledig, want zo als je telkens opneiuw de container start gaat docker niet elek eker opneiuw die pakcages downlaoden als die het al heeft, dan kan die gwn direct verder naar de code gaan dus als je iets kleins aanpast van je code gaat het sneller, die dingens met cahce enz
