@@ -1,0 +1,38 @@
+# ik werk met multi-stage , 
+#omdat namelijk gebruik ik vite voor de frontend en ik wil het zo bijhouden en gene eigen nginx.conf ebstand maken 
+#zoals bij les 009 labo, 
+#ik ga via nginx mijn vite project moetne bouwen en omdat ik geen eigne gnixn conf maak waar,
+# ik direct mijn frontend aanspreke ga ik dus aan multi stage doen en beide stages zetten
+
+
+#Stage 1: de project gegevens voor stage 2
+FROM node:22
+#we gebruiken node
+
+WORKDIR /frontendLibrary
+#werkt op deze map, als die bij de container nog niet ebstaat wordt die eerst gemaakt
+
+
+COPY ./frontend/package*.json ./
+#eerst kopeiren we alleen de packages en dit wordt als cache opgeslagen en kan dus geskipt wordne bij aanpassing van de code alleen
+
+RUN npm install
+#de depenecnies downloadend
+
+COPY ./frontend/ .
+#alles van de frontend map lokaal wordt gekopieerd naar de workdir van de container
+
+RUN npm run build
+#niet vergeten dit is een vite projec
+#CMD nog niet nodig dnek ik
+
+#Stage 2: Nginx voor de uiteindelijke container
+
+FROM nginx:1.22   
+#we gebruiken dus nginx image
+
+COPY --from=build /frontendLibrary/dist /usr/share/nginx/html
+#de dist map dus waar de build opgeslagen wordt, wordt gekopieerd naar de nginx zodat nginx er gebruik kan maken en mijn frontend kan tonen
+
+EXPOSE 80
+#zoals gewoonlijk runt nginx meestal op poort 80
